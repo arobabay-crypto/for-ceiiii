@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#000;color:#fff;overflow:hidden}
+
+/* ===== GLOBAL ===== */
+.section{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+  text-align:center;
+  transition:opacity 1.8s ease, transform 1.8s ease;
+}
+.hidden{opacity:0;pointer-events:none;transform:scale(1.06)}
+
+button{
+  margin-top:34px;
+  padding:14px 38px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(135deg,#ffd000,#ffb703);
+  font-size:17px;
+  cursor:pointer;
+}
+
+/* ===== OPENING ===== */
+#opening{
+  background:radial-gradient(circle at top,#fbd786,#f7797d);
+}
+#opening h1{font-size:38px}
+#opening p{margin-top:12px;opacity:.85}
+
+/* ===== TEXT ===== */
+.text-scene{
+  background:linear-gradient(135deg,#111,#2c2c2c);
+}
+.text-scene p{
+  max-width:340px;
+  font-size:20px;
+  line-height:1.7;
+}
+
+/* ===== FOTO ===== */
+.photo{
+  background:#000;
+}
+.frame{
+  width:78vw;
+  max-width:320px;
+  height:62vh;
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.8);
+}
+.frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ===== GALLERY ===== */
+.gallery img{
+  animation:fadeImg 7s infinite;
+}
+@keyframes fadeImg{
+  0%{opacity:0}
+  20%{opacity:1}
+  80%{opacity:1}
+  100%{opacity:0}
+}
+
+/* ===== LONG TEXT ===== */
+.long{
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+.box{
+  width:100%;
+  max-width:390px;
+  height:70vh;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(16px);
+  border-radius:24px;
+  padding:24px;
+  overflow-y:auto;
+  text-align:left;
+  line-height:1.85;
+}
+
+/* ===== VIDEO ===== */
+.video-scene{background:#000}
+.video-frame{
+  width:88vw;
+  max-width:360px;
+  height:70vh;
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.9);
+  position:relative;
+}
+.video-frame video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:videoZoom 18s linear forwards;
+}
+@keyframes videoZoom{
+  from{transform:scale(1)}
+  to{transform:scale(1.08)}
+}
+.video-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.1));
+  display:flex;
+  align-items:flex-end;
+  padding:22px;
+}
+.video-overlay p{
+  font-size:18px;
+  line-height:1.6;
+}
+
+/* ===== ENDING ===== */
+.ending-photo{background:#000}
+.ending-frame{
+  position:relative;
+  width:85vw;
+  max-width:360px;
+  height:70vh;
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.9);
+}
+.ending-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:slowZoom 18s linear forwards;
+}
+@keyframes slowZoom{
+  from{transform:scale(1)}
+  to{transform:scale(1.12)}
+}
+.ending-text{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.15));
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:26px;
+}
+.ending-text h1{font-size:28px}
+.ending-text p{opacity:.9;line-height:1.6}
+
+/* ===== HEART ===== */
+.heart{
+  position:fixed;
+  bottom:-30px;
+  animation:float 7s linear forwards;
+}
+@keyframes float{
+  from{transform:translateY(0);opacity:0}
+  20%{opacity:1}
+  to{transform:translateY(-130vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="section" id="opening">
+  <h1>haloo ceiii</h1>
+  <p>minta waktu nyaa bentarr</p>
+  <button onclick="next()">Masuk</button>
+</div>
+
+<div class="section hidden text-scene">
+  <p>
+    dida tidak menyiapkan ini dengan cepat.<br><br>
+    Semua disusun perlahan,<br>
+    seperti usaha kita mempertahankan semuanya.
+  </p>
+  <button onclick="next()">Lanjut</button>
+</div>
+
+<div class="section hidden photo">
+  <div class="frame"><img src="foto_3.jpeg"></div>
+  <button onclick="next()">Lanjut</button>
+</div>
+
+<div class="section hidden photo">
+  <div class="frame"><img src="foto_2.jpeg"></div>
+  <button onclick="next()">Lanjut</button>
+</div>
+
+<div class="section hidden photo">
+  <div class="frame gallery">
+    <img src="foto-6.jpeg">
+  </div>
+  <button onclick="next()">Lanjut</button>
+</div>
+
+<div class="section hidden long">
+  <div class="box">
+    yang dida harapkan kedepan nya kita bisa ketemu lagi di lain hari.<br><br>
+    sehat sehat yaa ceii sama yang baru nantii,<br>
+    sama yang baru nanti dida harap ceii lebih dewasa dalam ambil tindakan bahkan berfikir,<br>
+    didaa sayangg ceii.. dida mungkin kembali ketika dida suda jadi orang besar untuk ceii dan keluarga cei
+  </div>
+  <button onclick="next()">Lanjut</button>
+</div>
+
+<div class="section hidden photo">
+  <div class="frame"><img src="foto_5.jpeg"></div>
+  <button onclick="next()">Lanjut</button>
+</div>
+
+<div class="section hidden long">
+  <div class="box">
+    kaloo ceii kesepian sedih bisa telfon dida, dida bakal ada terus ko buat cei,<br>
+    inget yaa, dida tidak seburuk itu,<br>
+    pahami semua text yang di ig ya cei kalo kamu dewasa dan paham kamu akan luluh ceii...
+  </div>
+  <button onclick="next()">Lanjut</button>
+</div>
+
+<!-- VIDEO -->
+<div class="section hidden video-scene">
+  <div class="video-frame">
+    <video id="cinemaVideo" muted playsinline>
+      <source src="video_1.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay">
+      <p>
+        jika takdir menyatukan kita lagi<br>
+        buat momen yang lebih indah dari ini ya
+      </p>
+    </div>
+  </div>
+  <button onclick="next()">Akhiri</button>
+</div>
+
+<!-- ENDING -->
+<div class="section hidden ending-photo">
+  <div class="ending-frame">
+    <img src="foto_1.jpeg">
+    <div class="ending-text">
+      <h1>for ceii yang cantikk</h1>
+      <p>
+        Terima kasih udaa nemenin dida.<br>
+        Semoga kita bertemu lagi di versi terbaik kita<br>
+        dida akan tetap disini menunggu cei ko:).
+      </p>
+    </div>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="abadi_2.aac" type="audio/mpeg">
+</audio>
+
+<script>
+const sections=document.querySelectorAll('.section');
+let i=0;
+const music=document.getElementById('music');
+const video=document.getElementById('cinemaVideo');
+
+function next(){
+  if(i===0){
+    music.volume=0.6;
+    music.play();
+  }
+  sections[i].classList.add('hidden');
+  i++;
+  if(sections[i]){
+    sections[i].classList.remove('hidden');
+    if(sections[i].classList.contains('video-scene')){
+      setTimeout(()=>video.play(),500);
+    }
+  }
+  heart();
+}
+
+function heart(){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='💛';
+  h.style.left=Math.random()*100+'vw';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+</script>
+
+</body>
+</html>
